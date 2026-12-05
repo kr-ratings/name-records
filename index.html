@@ -21,6 +21,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="namepf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161D" media="(prefers-color-scheme: dark)">
 <style>
 /* Layout: 단일 컬럼 — 프로필(명함 + 소개) → 요약 3칸 패널 → 금융 구조별 타일 → 필터 바 + 주요 딜 목록(사업장 기준, 펼치면 일정·규모)
    토큰은 '유동화시장 등급 · 금리 현황'(daily-ratings) · '시공사 시공능력평가 · 신용등급 현황'(cons-ratings) 대시보드와 동일 */
@@ -242,7 +249,7 @@ footer a:hover{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="/npf.css?v=20261205">
+<link rel="stylesheet" href="/npf.css?v=20261205b">
 <style id="npf-site">
 /* 홈(실적) 다듬기 — 공통 npf.css 다음에 적용 */
 .copy{border:0;border-radius:999px;padding:2px 9px;background:var(--ac-soft)}
@@ -251,6 +258,7 @@ footer a:hover{text-decoration:underline}
 .tl .tag{border:0;border-radius:999px;padding:1px 7px;background:color-mix(in srgb,currentColor 12%,transparent)}
 .seek{border-radius:18px!important}
 </style>
+<script src="/npf-app.js?v=1" defer></script>
 </head>
 <body>
 <!--npf-bar--><div class="npf-bar"><div class="npf-in" style="max-width:1280px"><a class="npf-logo" href="https://namepf.com/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="12" height="12" rx="3.5" style="fill:var(--n-l1,#14306E)"/><rect x="14" width="12" height="12" rx="3.5" fill="#2F6FED"/><rect y="14" width="12" height="12" rx="3.5" fill="#2F6FED"/><rect x="14" y="14" width="12" height="12" rx="3.5" fill="#8DB2F6"/></svg><span>namepf</span></a><nav class="npf-nav" aria-label="namepf 대시보드"><a href="https://namepf.com/" aria-current="page">홈</a><a href="https://abs.namepf.com/">유동화 · 금리</a><a href="https://cons.namepf.com/">시공사 · 신용등급</a><a href="https://apt.namepf.com/">아파트 수급</a><a href="https://dc.namepf.com/">데이터센터</a></nav></div></div><!--/npf-bar-->
