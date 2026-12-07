@@ -205,6 +205,11 @@ input[type=search]{width:200px}
 .spec dd{margin:0;word-break:keep-all;min-width:0}
 .spec .m{font-family:var(--f-mono);font-size:.8rem}
 .empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:.86rem}
+/* 휴대폰: 딜 목록은 처음 10건만 펼쳐 두고 나머지는 '더 보기'로(목록 · 순서 · 필터는 그대로, PC는 전부 표시) */
+.rmore{display:none;width:100%;box-sizing:border-box;padding:13px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:.84rem;font-weight:600;color:var(--accent);cursor:pointer}
+.rmore:hover{background:var(--accent-soft)}
+.rmore:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:760px){#rows.clip>.deal:nth-child(n+11){display:none}.rmore:not([hidden]){display:block}}
 
 .info{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.84rem}
 .info summary{cursor:pointer;font-weight:600}
@@ -249,7 +254,7 @@ footer a:hover{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="/npf.css?v=20261207c">
+<link rel="stylesheet" href="/npf.css?v=20261207d">
 <style id="npf-site">
 /* 홈(실적) 다듬기 — 공통 npf.css 다음에 적용 */
 .copy{border:0;border-radius:999px;padding:2px 9px;background:var(--ac-soft)}
@@ -260,7 +265,7 @@ footer a:hover{text-decoration:underline}
 
 @media (max-width:360px){.fin{white-space:normal}}
 </style>
-<script src="/npf-app.js?v=5" defer></script>
+<script src="/npf-app.js?v=6" defer></script>
 </head>
 <body>
 <!--npf-bar--><div class="npf-bar"><div class="npf-in" style="max-width:1280px"><a class="npf-logo" href="https://namepf.com/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="12" height="12" rx="3.5" style="fill:var(--n-l1,#14306E)"/><rect x="14" width="12" height="12" rx="3.5" fill="#2F6FED"/><rect y="14" width="12" height="12" rx="3.5" fill="#2F6FED"/><rect x="14" y="14" width="12" height="12" rx="3.5" fill="#8DB2F6"/></svg><span>namepf</span></a><nav class="npf-nav" aria-label="namepf 대시보드"><a href="https://namepf.com/" aria-current="page">홈</a><a href="https://cons.namepf.com/">시공사 · 신용등급</a><a href="https://abs.namepf.com/">유동화 · 금리</a><a href="https://apt.namepf.com/">아파트 수급</a><a href="https://dc.namepf.com/">데이터센터</a></nav></div></div><!--/npf-bar-->
@@ -353,6 +358,7 @@ footer a:hover{text-decoration:underline}
         <span></span>
       </div>
       <div id="rows"></div>
+      <button type="button" class="rmore" id="rows-more" hidden></button>
     </div>
   </section>
 
@@ -611,7 +617,13 @@ function render(){
   if(st.pin&&st.type==="all"&&st.per==="all"&&st.asset==="all"&&!st.q){ const top=PIN.map(n=>L.find(d=>d.no===n)).filter(Boolean); L=[...top,...L.filter(d=>!PIN.includes(d.no))]; }
   $("#rows").innerHTML=L.length?L.map(row).join(""):`<div class="empty">조건에 맞는 딜이 없습니다. 필터를 바꾸거나 검색어를 지워 보세요.</div>`;
   $("#count").innerHTML=`<b>${L.length}</b> / ${DEALS.length}건`;
+  const cut=!st.more&&L.length>CLIP+2, mb=$("#rows-more");
+  $("#rows").classList.toggle("clip",cut); mb.hidden=!cut;
+  if(cut) mb.textContent=`나머지 ${L.length-CLIP}건 더 보기`;
 }
+const CLIP=10;
+$("#rows-more").addEventListener("click",()=>{st.more=true; $("#rows").classList.remove("clip"); $("#rows-more").hidden=true;
+  $("#rows").children[CLIP]?.querySelector("summary")?.focus({preventScroll:true});});
 render();
 
 /* 복사 */
