@@ -278,7 +278,7 @@ footer a:hover{text-decoration:underline}
         <a class="sister" href="https://apt.namepf.com/" target="_blank" rel="noopener"><span class="sl">관련 대시보드:</span> → 아파트 수급 · 분양시장 현황</a>
         <a class="sister" href="https://dc.namepf.com/" target="_blank" rel="noopener"><span class="sl">관련 대시보드:</span> → 데이터센터 개발 현황</a>
       </div>
-      <div class="updated">2026.10 기준 · 금융 수행 <span class="n-fin">52</span>건</div>
+      <div class="updated"><span id="asof">2026.12</span> 기준 · 금융 수행 <span class="n-fin">52</span>건</div>
     </div>
   </header>
 
@@ -517,6 +517,9 @@ DEALS.forEach((d,i)=>{
 /* 요약 패널 */
 const FY0=18, FINS=DEALS.flatMap(d=>d.fins).filter(e=>+e[0].split(".")[0]>=FY0);
 document.querySelectorAll(".n-fin").forEach(e=>e.textContent=FINS.length);
+// 상단 기준 연월: 항상 한국 시각의 이번 달(YYYY.MM). 열어 둔 화면으로 돌아왔을 때도 다시 맞춘다
+function setAsof(){const k=new Date(Date.now()+9*3600e3);document.getElementById("asof").textContent=k.getUTCFullYear()+"."+String(k.getUTCMonth()+1).padStart(2,"0")}
+setAsof();document.addEventListener("visibilitychange",()=>{if(!document.hidden)setAsof()});
 (function kpis(){
   const n=FINS.length;
   const yrs={}; for(let y=FY0;y<=26;y++) yrs[y]=0;
